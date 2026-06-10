@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jornada de Convivencia Escolar - I.E. RMB</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --bg: #f8f9fa;
+            --text: #333;
+            --green: #2ecc71;
+            --yellow: #f1c40f;
+            --red: #e74c3c;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background-color: var(--bg); color: var(--text); margin: 0; padding: 0; }
+        header { background-color: var(--primary); color: white; padding: 1.5rem 1rem; text-align: center; }
+        h1 { margin: 0 0 10px 0; font-size: 1.8rem; }
+        h2 { color: var(--primary); border-bottom: 2px solid var(--secondary); padding-bottom: 5px; }
+        .container { max-width: 800px; margin: 2rem auto; padding: 2rem; background: white; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+        .tab { display: none; animation: fadeIn 0.5s; }
+        .tab.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        .card-container { background: #e8f4f8; padding: 20px; border-radius: 8px; border-left: 5px solid var(--secondary); margin-bottom: 20px; }
+        .grid-2x2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px; }
+        @media (max-width: 600px) { .grid-2x2 { grid-template-columns: 1fr; } }
+        
+        .semaforo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+        .semaforo-col { padding: 15px; border-radius: 8px; color: white; }
+        .verde { background-color: var(--green); }
+        .amarillo { background-color: var(--yellow); color: #333; }
+        .rojo { background-color: var(--red); }
+        
+        textarea, select, input { width: 100%; padding: 10px; margin-top: 5px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        textarea { height: 90px; resize: vertical; }
+        label { font-weight: bold; display: block; margin-top: 10px; }
+        
+        .btn { background-color: var(--secondary); color: white; border: none; padding: 12px 24px; font-size: 1rem; cursor: pointer; border-radius: 5px; transition: background 0.3s; }
+        .btn:hover { background-color: #2980b9; }
+        .btn-outline { background-color: transparent; color: var(--primary); border: 1px solid var(--primary); }
+        .nav-buttons { display: flex; justify-content: space-between; margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+        
+        .mensaje-clave { background: #fff3cd; color: #856404; padding: 15px; border-radius: 5px; font-style: italic; text-align: center; margin-top: 20px; border-left: 5px solid #ffeeba; }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>Taller: Empatía, decisiones y construcción de bienestar</h1>
+    <p>Institución Educativa Ramón Martínez Benítez</p>
+</header>
+
+<div class="container">
+    <form id="tallerForm">
+        
+        <div class="tab active" id="fase1">
+            <h2>1. Rompehielos: "Me pongo en tu lugar"</h2>
+            <p>Lee la siguiente situación y reflexiona sobre cómo actuarías.</p>
+            
+            <div class="card-container">
+                <h3 id="situacion-random" style="margin-top:0;">Cargando situación...</h3>
+                <button type="button" class="btn btn-outline" style="padding: 5px 10px; font-size: 0.8rem;" onclick="cambiarSituacion()">Cambiar situación</button>
+            </div>
+
+            <label for="f1_sentir">¿Cómo crees que se siente esa persona?</label>
+            <textarea id="f1_sentir" placeholder="Escribe tu reflexión aquí..."></textarea>
+
+            <label for="f1_necesidad">¿Qué podría estar necesitando?</label>
+            <textarea id="f1_necesidad" placeholder="Apoyo, ser escuchado, ayuda profesional..."></textarea>
+
+            <label for="f1_accion">¿Qué harías tú para ayudar?</label>
+            <textarea id="f1_accion" placeholder="Escribe qué acciones tomarías..."></textarea>
+            
+            <div class="mensaje-clave">“La empatía puede prevenir muchas situaciones de violencia, soledad y consumo de sustancias.”</div>
+        </div>
+
+        <div class="tab" id="fase2">
+            <h2>2. Actividad: "Lo que llevo por dentro"</h2>
+            <p>Completa los siguientes cuadrantes analizando tu situación personal.</p>
+            
+            <div class="grid-2x2">
+                <div>
+                    <label for="f2_bien">LO QUE ME HACE BIEN</label>
+                    <textarea id="f2_bien" placeholder="Ej: Deportes, música, amistades positivas..."></textarea>
+                </div>
+                <div>
+                    <label for="f2_afecta">LO QUE ME AFECTA</label>
+                    <textarea id="f2_afecta" placeholder="Ej: Estrés, problemas familiares, ansiedad..."></textarea>
+                </div>
+                <div>
+                    <label for="f2_apoyan">PERSONAS QUE ME APOYAN</label>
+                    <textarea id="f2_apoyan" placeholder="Ej: Familiares, profesores, amigos..."></textarea>
+                </div>
+                <div>
+                    <label for="f2_decisiones">DECISIONES QUE DEBO APRENDER A TOMAR</label>
+                    <textarea id="f2_decisiones" placeholder="Ej: Decir NO, pedir ayuda..."></textarea>
+                </div>
+            </div>
+            
+            <div class="mensaje-clave">“Cuidar nuestra salud mental y física también implica aprender a tomar decisiones saludables.”</div>
+        </div>
+
+        <div class="tab" id="fase3">
+            <h2>3. El semáforo del bienestar</h2>
+            <p>Escribe situaciones que observas en el colegio o la comunidad, categorizándolas según su gravedad.</p>
+            
+            <div class="semaforo">
+                <div class="semaforo-col verde">
+                    <label for="f3_verde">VERDE → Lo positivo</label>
+                    <textarea id="f3_verde" placeholder="Ej: Respeto, apoyo familiar..." style="background: rgba(255,255,255,0.9); border:none;"></textarea>
+                </div>
+                <div class="semaforo-col amarillo">
+                    <label for="f3_amarillo">AMARILLO → Riesgo</label>
+                    <textarea id="f3_amarillo" placeholder="Ej: Chismes, presión de grupo..." style="background: rgba(255,255,255,0.9); border:none;"></textarea>
+                </div>
+                <div class="semaforo-col rojo">
+                    <label for="f3_rojo">ROJO → Situaciones graves</label>
+                    <textarea id="f3_rojo" placeholder="Ej: Bullying, agresiones, consumo..." style="background: rgba(255,255,255,0.9); border:none;"></textarea>
+                </div>
+            </div>
+        </div>
+
+        <div class="tab" id="fase4">
+            <h2>4. Del problema a la solución</h2>
+            <p>Selecciona una problemática que te preocupe y propón una solución realista para aplicarla en tu entorno.</p>
+
+            <label for="f4_problema">Selecciona una problemática:</label>
+            <select id="f4_problema">
+                <option value="Presión para consumir SPA o Vapeadores">Presión para consumir SPA o Vapeadores</option>
+                <option value="Bullying y Acoso">Bullying y Acoso</option>
+                <option value="Soledad y Aislamiento">Soledad y Aislamiento</option>
+                <option value="Dificultad en el manejo emocional">Dificultad en el manejo emocional</option>
+                <option value="Conflictos familiares">Conflictos familiares</option>
+            </select>
+
+            <label for="f4_solucion">¿Qué solución propones para el colegio o tu vida personal?</label>
+            <textarea id="f4_solucion" placeholder="Ej: Redes de apoyo entre compañeros, espacios para dialogar..."></textarea>
+            
+            <div class="mensaje-clave">“Pedir ayuda no es debilidad; es una forma de cuidarse.”</div>
+        </div>
+
+        <div class="tab" id="fase5">
+            <h2>5. Cierre y compromiso</h2>
+            <p>Para finalizar la jornada, establece un compromiso contigo mismo.</p>
+            
+            <label for="f5_compromiso">"Una decisión saludable que quiero fortalecer es…"</label>
+            <textarea id="f5_compromiso" placeholder="Ej: Controlar mis emociones, elegir amistades sanas, escuchar antes de juzgar..."></textarea>
+            
+            <div style="text-align: center; margin-top: 30px;">
+                <h3>¡Gracias por participar!</h3>
+                <p>“Muchas veces detrás de un mal comportamiento hay tristeza, miedo o soledad. Escuchar, acompañar y tomar decisiones saludables ayuda a construir bienestar.”</p>
+            </div>
+        </div>
+
+        <div class="nav-buttons">
+            <button type="button" class="btn btn-outline" id="prevBtn" onclick="cambiarPestana(-1)">Anterior</button>
+            <button type="button" class="btn" id="nextBtn" onclick="cambiarPestana(1)">Siguiente</button>
+        </div>
+    </form>
+</div>
+
+<script>
+    let pestanaActual = 0;
+    mostrarPestana(pestanaActual);
+
+    const situaciones = [
+        "Un estudiante se siente excluido.",
+        "Una persona recibe burlas por su aspecto.",
+        "Alguien tiene problemas familiares y no sabe cómo hablarlo.",
+        "Un estudiante siente presión para consumir vapeadores, alcohol o drogas.",
+        "Una persona tiene ansiedad y se siente sola.",
+        "Un compañero siempre parece enojado.",
+        "Alguien tiene miedo de decir NO a sus amigos."
+    ];
+
+    function cambiarSituacion() {
+        const randomIndex = Math.floor(Math.random() * situaciones.length);
+        document.getElementById('situacion-random').innerText = `"${situaciones[randomIndex]}"`;
+    }
+    
+    // Inicializar primera situación
+    cambiarSituacion();
+
+    function mostrarPestana(n) {
+        let pestanas = document.getElementsByClassName("tab");
+        pestanas[n].style.display = "block";
+        
+        if (n == 0) {
+            document.getElementById("prevBtn").style.display = "none";
+        } else {
+            document.getElementById("prevBtn").style.display = "inline";
+        }
+        
+        if (n == (pestanas.length - 1)) {
+            document.getElementById("nextBtn").innerHTML = "Finalizar y Descargar PDF";
+            document.getElementById("nextBtn").classList.replace("btn", "btn-outline");
+            document.getElementById("nextBtn").style.backgroundColor = "#2ecc71";
+            document.getElementById("nextBtn").style.color = "white";
+        } else {
+            document.getElementById("nextBtn").innerHTML = "Siguiente";
+            document.getElementById("nextBtn").style.backgroundColor = "#3498db";
+        }
+    }
+
+    function cambiarPestana(n) {
+        let pestanas = document.getElementsByClassName("tab");
+        
+        pestanas[pestanaActual].style.display = "none";
+        pestanaActual = pestanaActual + n;
+        
+        if (pestanaActual >= pestanas.length) {
+            pestanaActual = pestanas.length - 1; // Mantenerse en la última pestaña
+            pestanas[pestanaActual].style.display = "block";
+            generarPDF(); // Llamar a la función de generación de PDF
+            return false;
+        }
+        
+        mostrarPestana(pestanaActual);
+    }
+
+    function generarPDF() {
+        // Cambiar estado del botón
+        const btn = document.getElementById("nextBtn");
+        const textoOriginal = btn.innerHTML;
+        btn.innerHTML = "Generando PDF, por favor espera...";
+        btn.disabled = true;
+
+        // Crear un contenedor temporal oculto para estructurar el PDF como un reporte limpio
+        const elementoReporte = document.createElement('div');
+        elementoReporte.style.padding = '30px';
+        elementoReporte.style.fontFamily = 'Arial, sans-serif';
+        elementoReporte.style.color = '#333';
+        elementoReporte.style.lineHeight = '1.5';
+
+        // Recolectar datos y construir el HTML interno del PDF
+        elementoReporte.innerHTML = `
+            <div style="text-align: center; margin-bottom: 20px;">
+                <h1 style="color: #2c3e50; margin-bottom: 5px;">Evidencia de Participación</h1>
+                <h2 style="color: #3498db; margin-top: 0;">Taller: Empatía, decisiones y bienestar</h2>
+                <p style="color: #7f8c8d; font-size: 14px;">Institución Educativa Ramón Martínez Benítez</p>
+                <hr style="border: 1px solid #eee; margin-top: 20px;">
+            </div>
+
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #3498db; padding-bottom: 5px;">1. Rompehielos: "Me pongo en tu lugar"</h3>
+            <p><strong>Situación analizada:</strong> ${document.getElementById('situacion-random').innerText}</p>
+            <p><strong>¿Cómo crees que se siente?:</strong> ${document.getElementById('f1_sentir').value || 'N/A'}</p>
+            <p><strong>¿Qué podría estar necesitando?:</strong> ${document.getElementById('f1_necesidad').value || 'N/A'}</p>
+            <p><strong>¿Qué harías tú para ayudar?:</strong> ${document.getElementById('f1_accion').value || 'N/A'}</p>
+
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #3498db; padding-bottom: 5px; margin-top: 25px;">2. Lo que llevo por dentro</h3>
+            <p><strong>Lo que me hace bien:</strong> ${document.getElementById('f2_bien').value || 'N/A'}</p>
+            <p><strong>Lo que me afecta:</strong> ${document.getElementById('f2_afecta').value || 'N/A'}</p>
+            <p><strong>Personas que me apoyan:</strong> ${document.getElementById('f2_apoyan').value || 'N/A'}</p>
+            <p><strong>Decisiones que debo aprender a tomar:</strong> ${document.getElementById('f2_decisiones').value || 'N/A'}</p>
+
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #3498db; padding-bottom: 5px; margin-top: 25px;">3. El semáforo del bienestar</h3>
+            <p><strong>Situaciones Positivas (Verde):</strong> ${document.getElementById('f3_verde').value || 'N/A'}</p>
+            <p><strong>Situaciones de Riesgo (Amarillo):</strong> ${document.getElementById('f3_amarillo').value || 'N/A'}</p>
+            <p><strong>Situaciones Graves (Rojo):</strong> ${document.getElementById('f3_rojo').value || 'N/A'}</p>
+
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #3498db; padding-bottom: 5px; margin-top: 25px;">4. Del problema a la solución</h3>
+            <p><strong>Problemática priorizada:</strong> ${document.getElementById('f4_problema').value}</p>
+            <p><strong>Solución propuesta:</strong> ${document.getElementById('f4_solucion').value || 'N/A'}</p>
+
+            <h3 style="color: #2c3e50; border-bottom: 1px solid #3498db; padding-bottom: 5px; margin-top: 25px;">5. Cierre y compromiso</h3>
+            <p><strong>Decisión saludable que quiero fortalecer:</strong></p>
+            <p style="font-style: italic; background: #f8f9fa; padding: 10px; border-left: 4px solid #3498db;">"${document.getElementById('f5_compromiso').value || 'N/A'}"</p>
+            
+            <div style="margin-top: 40px; text-align: center; font-size: 12px; color: #95a5a6;">
+                <p>Documento generado automáticamente a través de la aplicación interactiva del taller.</p>
+            </div>
+        `;
+
+        // Opciones para la librería html2pdf
+        const opciones = {
+            margin:       15,
+            filename:     'Evidencia_Taller_Convivencia_RMB.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2, useCORS: true },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+
+        // Generar y descargar el PDF
+        html2pdf().set(opciones).from(elementoReporte).save().then(() => {
+            btn.innerHTML = "¡PDF Descargado!";
+            btn.disabled = false;
+            setTimeout(() => {
+                btn.innerHTML = textoOriginal;
+            }, 3000);
+        }).catch(err => {
+            console.error("Error al generar PDF: ", err);
+            btn.innerHTML = "Error al descargar";
+            btn.disabled = false;
+        });
+    }
+</script>
+
+</body>
+</html>
